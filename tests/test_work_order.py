@@ -1,61 +1,59 @@
-def process_work_order(records: list[dict[str, object]]) -> dict[str, list[dict[str, object]]]:
-    for record in iter(records):
+import copy
+import unittest
 
-        acceptedlist = list[dict[str, object]]
-        rejectlist = list[dict[str, object]]
-        if('work_order_id' in record):
-            if('station_id' in record):
-                if ('priority' in record):
-                    if('status' in record):
-                        str1 = record.get('work_order_id')
-                        str1.__str__().strip()
-                        set().add(str1)
-                        str2 = record.get('station_id')
-                        str2.__str__().strip()
-                        str2.upper().strip()
-                        priority_val = record.get('priority')
-
-                        if is_number(priority_val):
-                            acceptedlist.append(record)
-                        else:
-                            rejectlist.append(record)
-                           raise ValueError("invalid_priority")
+from industrial_task_service.work_order import process_work_orders
 
 
+class ExampleTest(unittest.TestCase):
 
 
-def is_number(value) -> bool:
-    """判断 value 是否为 int/float，且不是 bool"""
-    return isinstance(value, (int, float)) and not isinstance(value, bool)
+    def test_SAMPLE(self):
+        SAMPLE = [
+            {"work_order_id": " WO-001 ", "station_id": " ws-01 ", "priority": 2, "status": "open"},
+            {"work_order_id": "WO-002", "station_id": " ", "priority": 1, "status": "OPEN"},
+            {"work_order_id": "WO-003", "station_id": "ws-02", "priority": 3, "status": "DONE"},
+            {"work_order_id": "WO-004", "station_id": "ws-01", "priority": 1, "status": "OPEN"},
+            {"work_order_id": "WO-004", "station_id": "ws-03", "priority": 2, "status": "OPEN"},
+        ]
 
+        oldSample = copy.deepcopy(SAMPLE)
+        result = process_work_orders(SAMPLE)
+        self.assertEqual(result['accepted'], [
+            {"work_order_id": "WO-004", "station_id": "WS-01", "priority": 1},
+            {"work_order_id": "WO-001", "station_id": "WS-01", "priority": 2},
+        ])
+        self.assertEqual(
+        [item["code"]  for item in result['rejected']],
+            ["blank_station", "status_not_open", "duplicate_id"]
+            )
+        self.assertEqual(oldSample, SAMPLE)
 
-# input
-# {
-#     "work_order_id": " WO-001 ",
-#     "station_id": " ws-01 ",
-#     "priority": 2,
-#     "status": "open",
-# }
+    def test_missing_field_and_bool_priority_are_rejected(self)->None:
+        records = [
+            {
+                "station_id": "WS-01",
+                "priority": 1,
+                "status": "OPEN",
+            },
+            {
+                "work_order_id": "WO-2",
+                "station_id": "WS-01",
+                "priority": True,
+                "status": "OPEN",
+            },
+        ]
 
+        result = process_work_orders(records)
 
-# output
-# {
-#     "accepted": [
-#         合法工单,
-#         合法工单,
-#     ],
-#     "rejected": [
-#         {"index": 原始位置, "code": "错误原因"},
-#     ],
-# }
-#
-SAMPLE = [
-    {"work_order_id": " WO-001 ", "station_id": " ws-01 ", "priority": 2, "status": "open"},
-    {"work_order_id": "WO-002", "station_id": " ", "priority": 1, "status": "OPEN"},
-    {"work_order_id": "WO-003", "station_id": "ws-02", "priority": 3, "status": "DONE"},
-    {"work_order_id": "WO-004", "station_id": "ws-01", "priority": 1, "status": "OPEN"},
-    {"work_order_id": "WO-004", "station_id": "ws-03", "priority": 2, "status": "OPEN"},
-]
+        actual_codes = [
+            item["code"]
+            for item in result["rejected"]
+        ]
+
+        self.assertEqual(
+            actual_codes,
+            ["missing_field", "invalid_priority"],
+        )
 
 if __name__ == '__main__':
-    print(process_work_order(SAMPLE))
+    unittest.main()
