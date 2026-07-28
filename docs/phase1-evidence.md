@@ -81,3 +81,33 @@
   Read the W01-D02 task document, then begin Enum, dataclass, and input
   validation work without installing unrelated robot-development software.
 
+## W01-D02
+
+- Goal:
+  Implemented an immutable and validated inspection-task domain model with
+  whitelisted state transitions and stable serialization.
+
+- Deliverables:
+  `domain.py`, `test_domain.py`, and `domain-contract.md`.
+
+- Test evidence:
+  D02 fixed tests: 8/8 passed.
+  Full D01+D02 regression: 14/14 passed.
+
+- Evidence files:
+  `evidence/w01_d02/unittest-domain.txt`
+  `evidence/w01_d02/unittest-all.txt`
+
+- AI assistance:
+  AI was used for Python concept explanations, incremental hints, code review,
+  traceback analysis, and PyCharm/WSL diagnosis.
+
+- Independent checkpoints:
+  The planned 90-minute and 180-minute checkpoint files were not preserved.
+  They were not recreated after the fact.
+
+- Unverified software:
+  Pydantic, pytest, and Ruff were not installed or claimed as validated.
+
+- Code commit:
+  `fe2d4f6` — `2026/7/28/17:46 finish d02`
