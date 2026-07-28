@@ -1,0 +1,19 @@
+test_calls_do_not_share_state (test_attempt.RecordAttemptTest.test_calls_do_not_share_state) ... ok
+test_failed_status_raise (test_attempt.RecordAttemptTest.test_failed_status_raise) ... ok
+test_invalid_inputs_raise (test_attempt.RecordAttemptTest.test_invalid_inputs_raise) ... ok
+test_normalizes_without_mutating_existing (test_attempt.RecordAttemptTest.test_normalizes_without_mutating_existing) ... ok
+test_blank_and_missing_workstation_are_rejected (test_domain.TestInspectionTask.test_blank_and_missing_workstation_are_rejected) ... ok
+test_default_task_ids_are_unique (test_domain.TestInspectionTask.test_default_task_ids_are_unique) ... ok
+test_fixed_payload_and_serialization (test_domain.TestInspectionTask.test_fixed_payload_and_serialization) ... ok
+test_invalid_retry_and_priority_are_rejected (test_domain.TestInspectionTask.test_invalid_retry_and_priority_are_rejected) ... ok
+test_legal_transition_creates_event (test_domain.TestInspectionTask.test_legal_transition_creates_event) ... ok
+test_naive_and_non_future_deadlines_are_rejected (test_domain.TestInspectionTask.test_naive_and_non_future_deadlines_are_rejected) ... ok
+test_retry_boundaries_zero_and_three (test_domain.TestInspectionTask.test_retry_boundaries_zero_and_three) ... ok
+test_terminal_state_cannot_restart (test_domain.TestInspectionTask.test_terminal_state_cannot_restart) ... ok
+test_SAMPLE (test_work_order.ExampleTest.test_SAMPLE) ... ok
+test_missing_field_and_bool_priority_are_rejected (test_work_order.ExampleTest.test_missing_field_and_bool_priority_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+OK

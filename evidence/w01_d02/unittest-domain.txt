@@ -1,0 +1,13 @@
+test_blank_and_missing_workstation_are_rejected (tests.test_domain.TestInspectionTask.test_blank_and_missing_workstation_are_rejected) ... ok
+test_default_task_ids_are_unique (tests.test_domain.TestInspectionTask.test_default_task_ids_are_unique) ... ok
+test_fixed_payload_and_serialization (tests.test_domain.TestInspectionTask.test_fixed_payload_and_serialization) ... ok
+test_invalid_retry_and_priority_are_rejected (tests.test_domain.TestInspectionTask.test_invalid_retry_and_priority_are_rejected) ... ok
+test_legal_transition_creates_event (tests.test_domain.TestInspectionTask.test_legal_transition_creates_event) ... ok
+test_naive_and_non_future_deadlines_are_rejected (tests.test_domain.TestInspectionTask.test_naive_and_non_future_deadlines_are_rejected) ... ok
+test_retry_boundaries_zero_and_three (tests.test_domain.TestInspectionTask.test_retry_boundaries_zero_and_three) ... ok
+test_terminal_state_cannot_restart (tests.test_domain.TestInspectionTask.test_terminal_state_cannot_restart) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
