@@ -108,6 +108,104 @@
 
 - Unverified software:
   Pydantic, pytest, and Ruff were not installed or claimed as validated.
+- 
+- English learning log:
+- I implemented W01-D02. 
+- The parse_inspection_task function acts as a validation boundary for untrusted external payloads. 
+- It checks required fields and creates an immutable InspectionTask. 
+- A key domain invariant requires deadline to be later than created_at.
+- The ALLOWED mapping uses TaskStatus members to define whitelisted transitions, 
+- and terminal states cannot restart. 
+- Each valid transition returns a new task and an immutable event. 
+- The serialization functions produce JSON-friendly dictionaries. 
+- A Pydantic schema validates external fields' shapes, types, and basic formats and reports errors. 
+- The external input model and internal domain model should work together, 
+- but we should neither put every business rule into 
+- the interface schema nor allow raw dictionaries to enter 
+- the domain core directly. Eight tests provide evidence.
 
 - Code commit:
   `fe2d4f6` — `2026/7/28/17:46 finish d02`
+
+## W01-D03
+
+- Goal:
+  Isolated TaskService from persistence through a structural TaskRepository
+  Protocol and implemented an in-memory Repository with stable exception
+  boundaries.
+
+- Environment and D02 regression:
+  Ubuntu 24.04 on WSL2 with Python 3.12.3.
+  D02 fixed regression: 8/8 passed.
+
+- Independent timing:
+  The exact independent start, 90-minute checkpoint, and 180-minute checkpoint
+  were not preserved and were not recreated after the fact.
+  Final evidence end time: `2026-07-29T19:10:00+08:00`.
+
+- Repository contract:
+  `create`, `get`, `save_transition`, and `list_events` were frozen for D04.
+  Updating the task and appending the event form the future database transaction
+  boundary.
+
+- Test evidence:
+  D03 fixed Repository and Service tests: 10/10 passed.
+  Full D01+D02+D03 regression: 24/24 passed.
+  Final output: `evidence/w01_d03/unittest-final.txt`.
+
+- Normal evidence:
+  Task registration, retrieval, legal transition, task persistence, and event
+  persistence passed.
+
+- Boundary evidence:
+  Duplicate IDs were rejected, events were returned as immutable tuples, and a
+  structurally compatible RecordingRepository worked without inheriting from
+  TaskRepository.
+
+- Failure evidence:
+  Missing IDs raised TaskNotFound with KeyError retained as `__cause__`.
+  Stale transitions raised TaskConflict.
+  Unknown OSError failures were translated to RepositoryFailure with the original
+  exception retained.
+  Illegal domain transitions remained ValueError and were not relabelled as
+  Repository failures.
+
+- Dependency evidence:
+  TaskService depends on TaskRepository and does not import
+  InMemoryTaskRepository, SQLAlchemy, or FastAPI.
+
+- Evidence level:
+  E1 in-memory Fake only. No SQL or PostgreSQL behavior was claimed.
+
+- AI assistance:
+  AI was used for concept explanations, layered hints, code review, traceback
+  analysis, exception-chain diagnosis, tuple-return explanation, and CRLF
+  diagnosis. Exact independent-block timing was not preserved.
+
+- AI suggestion rejected or changed:
+  The suggestion to delete the commented previous tuple-index implementation was
+  rejected. The comment was intentionally retained as a personal learning record:
+  `self._repository.save_transition(update[0], update[1])`.
+
+- Technical terms:
+  protocol, structural typing, repository, dependency inversion, constructor
+  injection, domain error, exception chaining, transaction boundary, stale
+  update, in-memory fake.
+
+- English learning log(todo):
+
+- Unverified software:
+  SQLAlchemy, PostgreSQL, pytest, and Ruff remain uninstalled or unverified.
+  They were not required or claimed as validated for W01-D03.
+
+- D04 input:
+  Keep `create`, `get`, `save_transition`, and `list_events` unchanged.
+  Implement database mapping without changing TaskService.
+
+- Code commit:
+  `3d0a883` — `w01_d03 finished at 2026/7/29:19:05`.
+
+- Self-assessment:
+  Provisional 97/100. All functional and regression gates passed; three points
+  were deducted because the planned start, 90-minute, and 180-minute checkpoint
+  timestamps were not preserved.
