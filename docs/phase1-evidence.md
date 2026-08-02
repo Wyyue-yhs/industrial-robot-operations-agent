@@ -124,7 +124,6 @@
 - the interface schema nor allow raw dictionaries to enter 
 - the domain core directly. Eight tests provide evidence.
 
-- Code commit:
   `fe2d4f6` — `2026/7/28/17:46 finish d02`
 
 ## W01-D03
@@ -180,7 +179,7 @@
 - AI assistance:
   AI was used for concept explanations, layered hints, code review, traceback
   analysis, exception-chain diagnosis, tuple-return explanation, and CRLF
-  diagnosis. Exact independent-block timing was not preserved.
+  diagnosis. Exact independent-block timing was not preserved. AI also provided phrase scaffolding and a language review for the English learning log.
 
 - AI suggestion rejected or changed:
   The suggestion to delete the commented previous tuple-index implementation was
@@ -192,7 +191,18 @@
   injection, domain error, exception chaining, transaction boundary, stale
   update, in-memory fake.
 
-- English learning log(todo):
+- English learning log:
+
+  Today, I learned about `Protocol` and `@runtime_checkable`. A Protocol can
+  help me define a structural contract without inheriting from a base class.
+  The `@runtime_checkable` decorator allows a limited runtime check using
+  `isinstance()`. TaskService depends on an abstraction rather than a concrete
+  repository implementation. I practiced preserving known application errors
+  while translating unexpected infrastructure errors. I used
+  `raise ... from exc` to retain the original cause for debugging. The
+  in-memory Fake helped me verify behavior and substitution. However, it does
+  not prove database transaction behavior. These skills will help me build
+  more maintainable services and design clearer systems.
 
 - Unverified software:
   SQLAlchemy, PostgreSQL, pytest, and Ruff remain uninstalled or unverified.
