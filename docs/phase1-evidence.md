@@ -219,3 +219,52 @@
   Provisional 97/100. All functional and regression gates passed; three points
   were deducted because the planned start, 90-minute, and 180-minute checkpoint
   timestamps were not preserved.
+
+# W01-D04 Evidence
+
+## Evidence status
+
+| Evidence level | Status | Actual evidence | Limitation |
+|---|---|---|---|
+| SQLAlchemy design/static review | 通过 | Reviewed `models.py`, `mappers.py`, and `sql_repository.py` | Static review alone does not prove SQL execution |
+| Standard-library memory contract | 通过 | 5 tests passed; raw output: `evidence/week01/day04/unittest.txt` | Does not prove ORM or database behavior |
+| SQLite ORM | 通过 | 2 integration tests passed with `sqlite+pysqlite:///:memory:` | Does not prove PostgreSQL dialect, driver, or permissions |
+| PostgreSQL ORM | 通过 | 2 integration tests passed using psycopg, `app_user`, and local `taskdb` | Does not prove production performance or high availability |
+
+## Contract checks
+
+- `create`, `get`, `save_transition`, and `list_events` remain available.
+- Failure injection leaves the task `PENDING` and the event list empty.
+- SQLite and PostgreSQL evidence are recorded separately.
+
+## Debug evidence
+
+- Technique: `breakpoint()` before the event commit callback.
+- Observation: persisted task status remained `PENDING`; persisted event list remained empty; staged task status was `APPROVED`.
+- Result: callback failure did not commit staged changes.
+
+## English development log
+
+In W01-D04, I implemented four repository operations in SqlTaskRepository:
+create, get, save_transition, and list_events.
+
+TaskRow and TaskEventRow are persistence models, while mappers convert data to and from domain models.
+In SqlTaskRepository, I use a sessionmaker to create sessions.
+The `with self._factory.begin() as session` block defines the transaction boundary.
+
+The repository uses one transaction to update the task status and insert the event together.
+Without this transaction boundary, a successful task status update and a failed event insert would cause data inconsistency.
+If event insertion fails, the transaction rolls back and keeps the task status unchanged.
+
+The primary key provides a unique constraint for task IDs.
+Five in-memory tests, two SQLite tests, and two PostgreSQL tests passed.
+However, these tests do not prove production-level concurrency, performance, or high availability.
+
+## End-of-day record
+
+- Independent work:
+- AI assistance:
+- AI suggestion modified or rejected:
+- Most important bug and root cause:
+- Unverified items:
+- First action for W01-D05:
