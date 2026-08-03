@@ -1,0 +1,29 @@
+test_calls_do_not_share_state (test_attempt.RecordAttemptTest.test_calls_do_not_share_state) ... ok
+test_failed_status_raise (test_attempt.RecordAttemptTest.test_failed_status_raise) ... ok
+test_invalid_inputs_raise (test_attempt.RecordAttemptTest.test_invalid_inputs_raise) ... ok
+test_normalizes_without_mutating_existing (test_attempt.RecordAttemptTest.test_normalizes_without_mutating_existing) ... ok
+test_blank_and_missing_workstation_are_rejected (test_domain.TestInspectionTask.test_blank_and_missing_workstation_are_rejected) ... ok
+test_default_task_ids_are_unique (test_domain.TestInspectionTask.test_default_task_ids_are_unique) ... ok
+test_fixed_payload_and_serialization (test_domain.TestInspectionTask.test_fixed_payload_and_serialization) ... ok
+test_invalid_retry_and_priority_are_rejected (test_domain.TestInspectionTask.test_invalid_retry_and_priority_are_rejected) ... ok
+test_legal_transition_creates_event (test_domain.TestInspectionTask.test_legal_transition_creates_event) ... ok
+test_naive_and_non_future_deadlines_are_rejected (test_domain.TestInspectionTask.test_naive_and_non_future_deadlines_are_rejected) ... ok
+test_retry_boundaries_zero_and_three (test_domain.TestInspectionTask.test_retry_boundaries_zero_and_three) ... ok
+test_terminal_state_cannot_restart (test_domain.TestInspectionTask.test_terminal_state_cannot_restart) ... ok
+test_create_and_get (test_repository.TestInMemoryTaskRepository.test_create_and_get) ... ok
+test_duplicate_is_stable_error (test_repository.TestInMemoryTaskRepository.test_duplicate_is_stable_error) ... ok
+test_event_result_is_immutable_tuple (test_repository.TestInMemoryTaskRepository.test_event_result_is_immutable_tuple) ... ok
+test_missing_id_preserves_cause (test_repository.TestInMemoryTaskRepository.test_missing_id_preserves_cause) ... ok
+test_stale_transition_is_rejected (test_repository.TestInMemoryTaskRepository.test_stale_transition_is_rejected) ... ok
+test_structurally_satisfies_protocol (test_repository.TestInMemoryTaskRepository.test_structurally_satisfies_protocol) ... ok
+test_illegal_domain_transition_is_not_relabelled (test_service.TestTaskService.test_illegal_domain_transition_is_not_relabelled) ... ok
+test_structural_substitute_requires_no_inheritance (test_service.TestTaskService.test_structural_substitute_requires_no_inheritance) ... ok
+test_transition_saves_task_and_event (test_service.TestTaskService.test_transition_saves_task_and_event) ... ok
+test_unknown_error_is_wrapped (test_service.TestTaskService.test_unknown_error_is_wrapped) ... ok
+test_SAMPLE (test_work_order.ExampleTest.test_SAMPLE) ... ok
+test_missing_field_and_bool_priority_are_rejected (test_work_order.ExampleTest.test_missing_field_and_bool_priority_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.001s
+
+OK

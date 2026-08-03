@@ -1,0 +1,10 @@
+test_create_and_get_preserve_domain_task (test_persistence_contract_stdlib.PersistenceContractTests.test_create_and_get_preserve_domain_task) ... ok
+test_duplicate_task_changes_nothing (test_persistence_contract_stdlib.PersistenceContractTests.test_duplicate_task_changes_nothing) ... ok
+test_event_failure_rolls_back_status_and_event (test_persistence_contract_stdlib.PersistenceContractTests.test_event_failure_rolls_back_status_and_event) ... ok
+test_inconsistent_event_is_rejected_without_mutation (test_persistence_contract_stdlib.PersistenceContractTests.test_inconsistent_event_is_rejected_without_mutation) ... ok
+test_transition_commits_task_and_event_together (test_persistence_contract_stdlib.PersistenceContractTests.test_transition_commits_task_and_event_together) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
