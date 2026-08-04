@@ -268,3 +268,68 @@ However, these tests do not prove production-level concurrency, performance, or 
 - Most important bug and root cause:
 - Unverified items:
 - First action for W01-D05:
+
+# W01-D05 Evidence
+
+## Test evidence
+
+- Fixed executor test command:
+
+  ```bash
+  PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_executor_stdlib.py' -v
+  Result: 7/7 tests passed in 0.007 seconds.
+
+Verified paths:
+first-attempt success and required JSON log fields;
+transient failure followed by successful retry;
+exact retry-exhaustion attempt budget and fake backoff delays;
+permanent-error propagation without retry;
+total timeout returning timed_out;
+cancellation propagation and cleanup;
+invalid budgets and blank identifiers rejected.
+
+Executor contract
+The executor uses one total timeout for attempts and retry backoff.
+Only TransientExecutionError is retryable.
+Maximum attempts are 1 + retry_limit; the final failed attempt does not sleep.
+PermanentExecutionError is recorded and propagated without retry.
+CancelledError is recorded, cleanup runs in finally, and cancellation propagates to the caller.
+JSON Lines audit events contain event_type, task_id, correlation_id, and attempt.
+The executor does not import Session, Engine, or ORM Row types.
+Evidence boundary
+The tests verify in-process software behavior with fake operations.
+A timeout means that the caller stopped waiting; it does not prove that a real AMR physically stopped.
+The evidence does not prove Gateway cancellation confirmation, physical emergency-stop behavior, safety-interlock reset, network reliability, or production deployment.
+Technical English and speaking practice
+Practised: total timeout, retry budget, transient failure, cancellation propagation, correlation ID, audit event, and JSON Lines.
+Key correction: use The correlation ID is a stable identifier shared by every event and attempt in one execution.
+Key evidence sentence: These tests verify in-process software behavior, but they do not prove that a real AMR physically stopped.
+Speaking-practice result: 74/100. Main review points: exact technical terms, singular/plural agreement, the backoff formula, and retry_exhausted.
+Independent work and AI record
+
+Independent work: finished executor.py
+
+AI assistance after the independent blocks: review code ,and help me fix bug
+
+AI suggestion rejected or changed:
+
+Most important bug and root cause:in the d05.md
+
+Remaining D05 evidence work
+evidence/week01/day05/unittest.txt: not yet saved.
+evidence/week01/day05/events.jsonl: not yet saved.
+docs/week01/day05_evidence.md: not yet created or verified.
+Full regression and final Git review: not yet run.
+
+## English development log
+
+In W01-D05, I implemented an async executor for software tasks. The executor uses one total timeout for the first attempt, retry backoff delays, and the final attempt. Only transient errors may be retried, and the total attempts are limited by `1 + retry_limit`.
+
+ I used fake sleep in tests to verify exponential backoff without real waiting.
+ Permanent errors are logged and propagated without retry. 
+
+When a task is cancelled, the executor records the cancellation, runs cleanup exactly once, and propagates `CancelledError`. 
+
+Every audit event is recorded as a JSON line with an event type, task ID, correlation ID, and attempt number. 
+
+Seven standard-library tests passed in 0.007 seconds. However, the tests verify in-process software behavior only; they do not prove that a real AMR stopped or that a safety interlock was reset.
