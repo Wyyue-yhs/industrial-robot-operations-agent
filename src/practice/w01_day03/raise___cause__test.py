@@ -25,8 +25,8 @@ def get_item(items: dict[str, int], key: str) -> int:
 try:
     lookup({"T-1": "pending"}, 1)
 except Missing as exc:
-    print(str(exc),type(exc.__cause__).__name__)
-    print(str(exc), repr(exc.__cause__))
+    print(str(exc),type(exc.__cause__).__name__) #KeyError
+    print(str(exc), repr(exc.__cause__)) #公开消息包含业务 ID，cause 保留字典键。
 
 try:
     {}["T-1"]

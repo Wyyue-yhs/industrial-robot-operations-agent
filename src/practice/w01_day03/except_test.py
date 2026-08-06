@@ -19,8 +19,16 @@ class RepositoryFailure(TaskError):
 
 def boundary(operation: object) -> None:
     try:
+        # 检查传入值是否等于字符串 `"known"`。
         if operation == "known":
+            # 如果相等，主动创建并抛出一个 `TaskError`。
+            # 一旦执行 `raise`，当前正常流程立即停止，Python开始寻找匹配的 `except`。
             raise TaskError("known")
+        # 如果 `operation` 不是 `"known"`，前面的 `if` 不执行，于是程序继续到这里，主动抛出 `OSError`。
+        #
+        # 所以该函数只有两条路径：
+        # operation == "known" → TaskError
+        # 其他所有输入         → OSError
         raise OSError("disk")
     except TaskError:
         raise

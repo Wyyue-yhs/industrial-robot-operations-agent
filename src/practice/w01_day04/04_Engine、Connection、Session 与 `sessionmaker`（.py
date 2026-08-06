@@ -11,22 +11,31 @@ with FakeSession():
     print("work")
 
 
-
+# 解释：从 Python 标准库 collections.abc（抽象基类集合）中导入 Callable。
+# Callable 用于类型提示（Type Hinting），
+# 表示一个“可调用对象”（比如函数、方法或实现了 __call__ 的类）。
 from collections.abc import Callable
 
-
+# 解释：定义一个名为 FakeSession 的类。这个类模拟了一个会话（Session）对象。
 class FakeSession2:
+    # 解释：定义类的构造函数（初始化方法）。
+    # 它接收两个参数：self（实例本身）和 name（类型为字符串）。
+    # -> None 是类型提示，表示该方法没有返回值。
     def __init__(self, name: str) -> None:
         self.name = name
 
-    # 解释：实现上下文管理器协议的
-    # __enter__
-    # 魔术方法。当使用
-    # with 语句进入该对象的代码块时，会自动调用此方法。返回类型提示为 "FakeSession"（使用字符串是为了支持前向引用）。
+    # 解释：实现上下文管理器协议的__enter__魔术方法。
+    # 当使用 with 语句进入该对象的代码块时，会自动调用此方法。
+    # 返回类型提示为 "FakeSession"（使用字符串是为了支持前向引用）。
     def __enter__(self) -> "FakeSession2":
         return self # 返回了自己（也就是 FakeSession 实例本身）
+    # 解释：实现上下文管理器协议的 __exit__ 魔术方法。
+    # 当离开 with 代码块时（无论是正常结束还是发生异常），都会自动调用此方法，通常用于清理资源。
 
     def __exit__(self, exc_type, exc, traceback) -> None:
+        # exc_type, exc, traceback：如果 with 块内发生了异常
+        # ，这三个参数会接收异常的类型、异常值和追踪信息；
+        #    如果没有异常，它们均为 None。
         return None
 
 # 解释：定义一个名为 read_once 的函数。

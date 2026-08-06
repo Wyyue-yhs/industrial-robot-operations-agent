@@ -73,7 +73,7 @@ class InspectionTask:
          ensure_aware_datetime(occurred_at, "occurred_at")
          if  occurred_at < self.created_at:
            raise ValueError("illegal transition")
-
+         # 规则 6：合法转换返回新任务和事件，不修改原任务
          updated = replace(self, status=target)
 
          return updated, TaskEvent(self.task_id,self.status,target,occurred_at)
