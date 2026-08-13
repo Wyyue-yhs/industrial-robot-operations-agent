@@ -136,9 +136,11 @@ class JsonStateRepository:
         state = self._read()
         task_read = state["tasks"]
         key = str(task_id)
-        if key not in task_read:
-            raise TaskNotFound(str(task_id))
-        raw = task_read[key]
+        try:
+            raw = task_read[key]
+        except KeyError as exc:
+            raise TaskNotFound(str(task_id)) from exc
+
         return self._decode_task(raw)
 
 

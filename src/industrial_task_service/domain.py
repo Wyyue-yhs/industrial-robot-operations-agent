@@ -146,7 +146,7 @@ def required_workstation_id(workstation_id:str)->str:
         raise ValueError("workstation_id must be str ")
     cleaned = workstation_id.strip()
     if not cleaned:
-        raise ValueError("workstation_id cannot be blank")
+        raise ValueError("workstation_id must not be blank")
 
     return cleaned
 
