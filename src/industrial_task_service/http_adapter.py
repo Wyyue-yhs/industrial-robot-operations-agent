@@ -5,7 +5,7 @@
 #   from .domain import Priority, event_to_dict, task_to_dict
 #   from .errors import (DuplicateTask, RepositoryFailure, TaskConflict, TaskNotFound)
 #
-# 填空规则：把每一处 `_TODO(N)` 替换成你的实现（_TODO 会抛 NotImplementedError）。
+
 # 提示都写在注释里，先想清楚"做什么 + 为什么"，再动手。
 # 填完的验收：python -m unittest tests.test_http_adapter_stdlib -v 全部通过。
 
@@ -23,9 +23,7 @@ from .errors import (
 )
 
 
-def _TODO(n: int):
-    """填空占位符：运行到这里就报错，提醒你第 n 个空还没填。"""
-    raise NotImplementedError(f"[填空 {n}]")
+
 
 
 @dataclass(frozen=True)

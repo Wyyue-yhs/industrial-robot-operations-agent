@@ -2,7 +2,7 @@
 """D04：健康契约（R 级）——live 不碰 DB、ready 真探依赖、503 脱敏 + 优雅关闭。
 
 填写规则：`[填空 N]` 处补上关键逻辑；填不出回看桥文档与对应单元。
-占位 raise NotImplementedError 保证语法完整、可直接 import。
+占位 raise 保证语法完整、可直接 import。
 """
 
 import asyncio

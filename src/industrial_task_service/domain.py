@@ -78,8 +78,6 @@ class InspectionTask:
 
          return updated, TaskEvent(self.task_id,self.status,target,occurred_at)
 
-def exercise_not_implemented() -> T:
-    raise NotImplementedError("complete the D02 independent implementation")
 
 REQUIRED = {"task_id", "workstation_id", "priority","retry_limit","deadline"}
 
