@@ -7,6 +7,7 @@ from industrial_task_service.api.app import create_app
 from industrial_task_service.application import TaskService
 from industrial_task_service.file_repository import JsonStateRepository
 from industrial_task_service.http_adapter import TaskHttpAdapter
+from industrial_task_service.health import DatabaseUrlTcpProbe, HealthService
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -19,4 +20,4 @@ adapter = TaskHttpAdapter(
     clock=lambda: datetime.now(timezone.utc),
 )
 
-app = create_app(adapter)
+app = create_app(adapter, HealthService(DatabaseUrlTcpProbe()))

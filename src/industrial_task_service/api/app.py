@@ -11,6 +11,7 @@ from fastapi import FastAPI
 
 
 from industrial_task_service.http_adapter import TaskHttpAdapter
+from industrial_task_service.health import HealthService
 from fastapi import FastAPI, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
@@ -87,7 +88,7 @@ def _error_response(
         )
     )
 
-def create_app(adapter: TaskHttpAdapter) -> FastAPI:
+def create_app(adapter: TaskHttpAdapter, health_service: HealthService) -> FastAPI:
     app = FastAPI(title="Industrial Task Service", version="0.2.0")
 
     # _to_http_response(...)
@@ -134,8 +135,14 @@ def create_app(adapter: TaskHttpAdapter) -> FastAPI:
         )
 
     @app.get("/health/live")
-    def live() -> dict[str, str]:
-        return {"status": "ok"}
+    def live() -> JSONResponse:
+        response = health_service.liveness()
+        return JSONResponse(status_code=response.status_code, content=response.body)
+
+    @app.get("/health/ready")
+    def ready() -> JSONResponse:
+        response = health_service.readiness()
+        return JSONResponse(status_code=response.status_code, content=response.body)
 
 
     # ---------- 4 个业务路由：FastAPI 输入 → HttpRequest → handle → JSON ----------
