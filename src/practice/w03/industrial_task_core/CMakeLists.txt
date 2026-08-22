@@ -24,3 +24,27 @@ set_tests_properties(
   PROPERTIES PASS_REGULAR_EXPRESSION "task-1@ws-01"
 )
 add_test(NAME core.task_contract COMMAND task_tests)
+
+add_executable(lifetime_demo app/lifetime_demo.cpp)
+target_link_libraries(lifetime_demo PRIVATE industrial_task_core)
+target_compile_options(lifetime_demo PRIVATE ${INDUSTRIAL_WARNINGS})
+
+add_executable(lifetime_check tests/lifetime_check.cpp)
+target_link_libraries(lifetime_check PRIVATE industrial_task_core)
+target_compile_options(lifetime_check PRIVATE ${INDUSTRIAL_WARNINGS})
+
+add_test(NAME core.task_lifetime_demo COMMAND lifetime_demo)
+set_tests_properties(
+  core.task_lifetime_demo
+  PROPERTIES PASS_REGULAR_EXPRESSION
+             "task-1@ws-01.*task-1@ws-01.*task-1@ws-01.*missing"
+)
+add_test(NAME core.task_copy_independence COMMAND lifetime_check)
+add_test(
+  NAME core.task_const_rejection
+  COMMAND ${CMAKE_COMMAND}
+          -DCXX_COMPILER=${CMAKE_CXX_COMPILER}
+          -DSOURCE_FILE=${CMAKE_CURRENT_SOURCE_DIR}/docs/const_bad.cpp
+          -DINCLUDE_DIR=${CMAKE_CURRENT_SOURCE_DIR}/include
+          -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/expect_const_compile_failure.cmake
+)
