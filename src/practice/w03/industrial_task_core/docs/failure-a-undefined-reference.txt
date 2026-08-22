@@ -1,0 +1,12 @@
+Experiment: remove the definition of industrial::Task::summary() const and build.
+
+Observed linker excerpt:
+
+/usr/bin/ld: CMakeFiles/task_demo.dir/app/main.cpp.o: in function `main':
+undefined reference to `industrial::Task::summary[abi:cxx11]() const'
+collect2: error: ld returned 1 exit status
+
+Explanation:
+The header still declared summary(), so main.cpp compiled. Linking failed because
+no linked translation unit provided the matching function definition. The correct
+definition was restored after recording this evidence.

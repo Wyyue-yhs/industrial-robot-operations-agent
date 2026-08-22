@@ -1,0 +1,14 @@
+Experiment: define industrial::Task::summary() in the header without inline and
+include that header from more than one translation unit.
+
+Observed linker excerpt:
+
+/usr/bin/ld: libindustrial_task_core.a(task.cpp.o):
+multiple definition of `industrial::Task::summary[abi:cxx11]() const';
+CMakeFiles/task_demo.dir/app/main.cpp.o: first defined here
+collect2: error: ld returned 1 exit status
+
+Explanation:
+The header produced the same external definition in multiple translation units,
+violating the one-definition rule. The function definition was restored to the
+single task.cpp implementation after recording this evidence.
