@@ -5,7 +5,11 @@ include(CTest)
 
 set(INDUSTRIAL_WARNINGS -Wall -Wextra -Wpedantic -Werror)
 
-add_library(industrial_task_core src/task.cpp)
+add_library(
+  industrial_task_core
+  src/execution_session.cpp
+  src/task.cpp
+)
 target_include_directories(industrial_task_core PUBLIC include)
 target_compile_features(industrial_task_core PUBLIC cxx_std_17)
 target_compile_options(industrial_task_core PRIVATE ${INDUSTRIAL_WARNINGS})
@@ -48,3 +52,20 @@ add_test(
           -DINCLUDE_DIR=${CMAKE_CURRENT_SOURCE_DIR}/include
           -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/expect_const_compile_failure.cmake
 )
+
+add_executable(raii_demo app/raii_demo.cpp)
+target_link_libraries(raii_demo PRIVATE industrial_task_core)
+target_compile_options(raii_demo PRIVATE ${INDUSTRIAL_WARNINGS})
+
+add_executable(session_tests tests/session_tests.cpp)
+target_link_libraries(session_tests PRIVATE industrial_task_core)
+target_compile_options(session_tests PRIVATE ${INDUSTRIAL_WARNINGS})
+
+add_test(NAME core.session_normal COMMAND session_tests normal)
+add_test(NAME core.session_exception COMMAND session_tests exception)
+add_test(NAME core.session_explicit_close COMMAND session_tests explicit_close)
+add_test(
+  NAME core.session_construction_failure
+  COMMAND session_tests construction_failure
+)
+add_test(NAME core.session_cancel COMMAND session_tests cancel)

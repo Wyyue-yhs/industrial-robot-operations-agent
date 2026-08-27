@@ -1,0 +1,24 @@
+--- .w07_review/W07_D07_work.md
++++ .w07_review/W07_D07_work.md
+@@ -733,8 +733,19 @@
+ if snapshot.host not in {'localhost', '127.0.0.1', '::1'}:
+     raise PermissionError('Modbus fallback is localhost-only')
+ missing = [a for a in (100, 101, 102, 103) if a not in snapshot.registers]
+ if missing:
+     raise ValueError(f'missing Modbus registers: {missing}')
+-high, low = snapshot.registers[100], snapshot.registers[101]
++high = snapshot.registers[100]
++low = snapshot.registers[101]
++for value in (high, low):
++    if not 0 <= value <= 0xFFFF:
++        raise ValueError('Modbus register must be uint16')
+ temperature = struct.unpack('>f', struct.pack('>HH', high, low))[0]
+-return temperature
++state_map = {0: 'IDLE', 1: 'RUNNING', 2: 'ALARM', 3: 'STOPPED'}
++alarm_map = {0: 'NONE', 1: 'TEMP_HIGH', 2: 'SENSOR_FAULT'}
++try:
++    operating_state = state_map[snapshot.registers[102]]
++    alarm_code = alarm_map[snapshot.registers[103]]
++except KeyError as exc:
++    raise ValueError('unsupported Modbus enum register') from exc
++return temperature, operating_state, alarm_code

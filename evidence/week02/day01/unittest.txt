@@ -1,0 +1,25 @@
+test_cancel_returns_task_and_event (tests.test_http_adapter_stdlib.HttpAdapterTests.test_cancel_returns_task_and_event)
+POST /tasks/{id}/cancel -> 200，body 同时有 task 和 event。 ... ok
+test_conflict_is_409_and_repository_failure_is_503 (tests.test_http_adapter_stdlib.HttpAdapterTests.test_conflict_is_409_and_repository_failure_is_503)
+触发 TaskConflict -> 409 TASK_CONFLICT； ... ok
+test_create_delegates_to_application (tests.test_http_adapter_stdlib.HttpAdapterTests.test_create_delegates_to_application)
+POST /tasks 合法 body -> 201 {"task": TaskDict}，且 app 被调用。 ... ok
+test_events_serialize_as_list (tests.test_http_adapter_stdlib.HttpAdapterTests.test_events_serialize_as_list)
+GET /tasks/{id}/events -> 200 {"events": [EventDict]}。 ... ok
+test_get_returns_stable_task_dict (tests.test_http_adapter_stdlib.HttpAdapterTests.test_get_returns_stable_task_dict)
+GET /tasks/{id} -> 200 {"task": TaskDict}，字段与 W01 序列化一致。 ... ok
+test_invalid_uuid_and_missing_fields_are_422 (tests.test_http_adapter_stdlib.HttpAdapterTests.test_invalid_uuid_and_missing_fields_are_422)
+GET /tasks/not-a-uuid -> 422；POST /tasks 缺字段 -> 422。 ... ok
+test_liveness_does_not_call_application (tests.test_http_adapter_stdlib.HttpAdapterTests.test_liveness_does_not_call_application)
+GET /health/live -> 200 {"status":"ok"}，且 app.calls 必须为空。 ... ok
+test_missing_task_is_404 (tests.test_http_adapter_stdlib.HttpAdapterTests.test_missing_task_is_404)
+GET /tasks/{随机uuid} -> 404 TASK_NOT_FOUND。 ... ok
+test_unexpected_error_is_500_and_sanitized (tests.test_http_adapter_stdlib.HttpAdapterTests.test_unexpected_error_is_500_and_sanitized)
+FakeApplication 抛 RuntimeError("secret=do-not-leak") -> 500， ... ok
+test_unknown_route_is_404_and_does_not_call_service (tests.test_http_adapter_stdlib.HttpAdapterTests.test_unknown_route_is_404_and_does_not_call_service)
+GET /nope -> 404 ROUTE_NOT_FOUND，且 self.app.calls 为空。 ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK

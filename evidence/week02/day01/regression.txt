@@ -1,0 +1,104 @@
+test_calls_do_not_share_state (test_attempt.RecordAttemptTest.test_calls_do_not_share_state) ... ok
+test_failed_status_raise (test_attempt.RecordAttemptTest.test_failed_status_raise) ... ok
+test_invalid_inputs_raise (test_attempt.RecordAttemptTest.test_invalid_inputs_raise) ... ok
+test_normalizes_without_mutating_existing (test_attempt.RecordAttemptTest.test_normalizes_without_mutating_existing) ... ok
+test_blank_and_missing_workstation_are_rejected (test_domain.TestInspectionTask.test_blank_and_missing_workstation_are_rejected) ... ok
+test_default_task_ids_are_unique (test_domain.TestInspectionTask.test_default_task_ids_are_unique) ... ok
+test_fixed_payload_and_serialization (test_domain.TestInspectionTask.test_fixed_payload_and_serialization) ... ok
+test_invalid_retry_and_priority_are_rejected (test_domain.TestInspectionTask.test_invalid_retry_and_priority_are_rejected) ... ok
+test_legal_transition_creates_event (test_domain.TestInspectionTask.test_legal_transition_creates_event) ... ok
+test_naive_and_non_future_deadlines_are_rejected (test_domain.TestInspectionTask.test_naive_and_non_future_deadlines_are_rejected) ... ok
+test_retry_boundaries_zero_and_three (test_domain.TestInspectionTask.test_retry_boundaries_zero_and_three) ... ok
+test_terminal_state_cannot_restart (test_domain.TestInspectionTask.test_terminal_state_cannot_restart) ... ok
+test_cancellation_is_logged_cleaned_and_propagated (test_executor_stdlib.ExecutorTests.test_cancellation_is_logged_cleaned_and_propagated) ... ok
+test_first_attempt_success_has_required_log_fields (test_executor_stdlib.ExecutorTests.test_first_attempt_success_has_required_log_fields) ... ok
+test_invalid_budget_and_blank_ids_are_rejected (test_executor_stdlib.ExecutorTests.test_invalid_budget_and_blank_ids_are_rejected) ... ok
+test_permanent_error_is_not_retried (test_executor_stdlib.ExecutorTests.test_permanent_error_is_not_retried) ... ok
+test_retry_exhaustion_has_exact_attempt_budget (test_executor_stdlib.ExecutorTests.test_retry_exhaustion_has_exact_attempt_budget) ... ok
+test_total_timeout_returns_terminal_result (test_executor_stdlib.ExecutorTests.test_total_timeout_returns_terminal_result) ... ok
+test_transient_error_retries_once_then_succeeds (test_executor_stdlib.ExecutorTests.test_transient_error_retries_once_then_succeeds) ... ok
+test_cancel_returns_task_and_event (test_http_adapter_stdlib.HttpAdapterTests.test_cancel_returns_task_and_event)
+POST /tasks/{id}/cancel -> 200，body 同时有 task 和 event。 ... ok
+test_conflict_is_409_and_repository_failure_is_503 (test_http_adapter_stdlib.HttpAdapterTests.test_conflict_is_409_and_repository_failure_is_503)
+触发 TaskConflict -> 409 TASK_CONFLICT； ... ok
+test_create_delegates_to_application (test_http_adapter_stdlib.HttpAdapterTests.test_create_delegates_to_application)
+POST /tasks 合法 body -> 201 {"task": TaskDict}，且 app 被调用。 ... ok
+test_events_serialize_as_list (test_http_adapter_stdlib.HttpAdapterTests.test_events_serialize_as_list)
+GET /tasks/{id}/events -> 200 {"events": [EventDict]}。 ... ok
+test_get_returns_stable_task_dict (test_http_adapter_stdlib.HttpAdapterTests.test_get_returns_stable_task_dict)
+GET /tasks/{id} -> 200 {"task": TaskDict}，字段与 W01 序列化一致。 ... ok
+test_invalid_uuid_and_missing_fields_are_422 (test_http_adapter_stdlib.HttpAdapterTests.test_invalid_uuid_and_missing_fields_are_422)
+GET /tasks/not-a-uuid -> 422；POST /tasks 缺字段 -> 422。 ... ok
+test_liveness_does_not_call_application (test_http_adapter_stdlib.HttpAdapterTests.test_liveness_does_not_call_application)
+GET /health/live -> 200 {"status":"ok"}，且 app.calls 必须为空。 ... ok
+test_missing_task_is_404 (test_http_adapter_stdlib.HttpAdapterTests.test_missing_task_is_404)
+GET /tasks/{随机uuid} -> 404 TASK_NOT_FOUND。 ... ok
+test_unexpected_error_is_500_and_sanitized (test_http_adapter_stdlib.HttpAdapterTests.test_unexpected_error_is_500_and_sanitized)
+FakeApplication 抛 RuntimeError("secret=do-not-leak") -> 500， ... ok
+test_unknown_route_is_404_and_does_not_call_service (test_http_adapter_stdlib.HttpAdapterTests.test_unknown_route_is_404_and_does_not_call_service)
+GET /nope -> 404 ROUTE_NOT_FOUND，且 self.app.calls 为空。 ... ok
+test_create_and_get_preserve_domain_task (test_persistence_contract_stdlib.PersistenceContractTests.test_create_and_get_preserve_domain_task) ... ok
+test_duplicate_task_changes_nothing (test_persistence_contract_stdlib.PersistenceContractTests.test_duplicate_task_changes_nothing) ... ok
+test_event_failure_rolls_back_status_and_event (test_persistence_contract_stdlib.PersistenceContractTests.test_event_failure_rolls_back_status_and_event) ... ok
+test_inconsistent_event_is_rejected_without_mutation (test_persistence_contract_stdlib.PersistenceContractTests.test_inconsistent_event_is_rejected_without_mutation) ... ok
+test_transition_commits_task_and_event_together (test_persistence_contract_stdlib.PersistenceContractTests.test_transition_commits_task_and_event_together) ... ok
+test_create_and_get (test_repository.TestInMemoryTaskRepository.test_create_and_get) ... ok
+test_duplicate_is_stable_error (test_repository.TestInMemoryTaskRepository.test_duplicate_is_stable_error) ... ok
+test_event_result_is_immutable_tuple (test_repository.TestInMemoryTaskRepository.test_event_result_is_immutable_tuple) ... ok
+test_missing_id_preserves_cause (test_repository.TestInMemoryTaskRepository.test_missing_id_preserves_cause) ... ok
+test_stale_transition_is_rejected (test_repository.TestInMemoryTaskRepository.test_stale_transition_is_rejected) ... ok
+test_structurally_satisfies_protocol (test_repository.TestInMemoryTaskRepository.test_structurally_satisfies_protocol) ... ok
+test_illegal_domain_transition_is_not_relabelled (test_service.TestTaskService.test_illegal_domain_transition_is_not_relabelled) ... ok
+test_structural_substitute_requires_no_inheritance (test_service.TestTaskService.test_structural_substitute_requires_no_inheritance) ... ok
+test_transition_saves_task_and_event (test_service.TestTaskService.test_transition_saves_task_and_event) ... ok
+test_unknown_error_is_wrapped (test_service.TestTaskService.test_unknown_error_is_wrapped) ... ok
+test_cli_cancel (test_week1_integration.CLITests.test_cli_cancel) ... ok
+test_cli_create (test_week1_integration.CLITests.test_cli_create) ... ok
+test_cli_demo_integrates_executor (test_week1_integration.CLITests.test_cli_demo_integrates_executor) ... ok
+test_cli_duplicate_returns_three (test_week1_integration.CLITests.test_cli_duplicate_returns_three) ... ok
+test_cli_events (test_week1_integration.CLITests.test_cli_events) ... ok
+test_cli_get (test_week1_integration.CLITests.test_cli_get) ... ok
+test_cli_malformed_uuid_returns_two (test_week1_integration.CLITests.test_cli_malformed_uuid_returns_two) ... ok
+test_cli_missing_argument_returns_two (test_week1_integration.CLITests.test_cli_missing_argument_returns_two) ... ok
+test_cli_missing_task_returns_four (test_week1_integration.CLITests.test_cli_missing_task_returns_four) ... ok
+test_state_file_is_valid_json (test_week1_integration.CLITests.test_state_file_is_valid_json) ... ok
+test_domain_rejects_blank_workstation (test_week1_integration.DomainRepositoryTests.test_domain_rejects_blank_workstation) ... FAIL
+test_json_repository_satisfies_protocol_and_round_trips (test_week1_integration.DomainRepositoryTests.test_json_repository_satisfies_protocol_and_round_trips) ... ok
+test_repository_duplicate_and_missing_are_stable_errors (test_week1_integration.DomainRepositoryTests.test_repository_duplicate_and_missing_are_stable_errors) ... FAIL
+test_save_transition_round_trips_d02_event (test_week1_integration.DomainRepositoryTests.test_save_transition_round_trips_d02_event) ... ok
+test_stale_transition_is_rejected (test_week1_integration.DomainRepositoryTests.test_stale_transition_is_rejected) ... ok
+test_terminal_task_cannot_restart (test_week1_integration.DomainRepositoryTests.test_terminal_task_cannot_restart) ... ok
+test_permanent_error_is_not_retried (test_week1_integration.ExecutorTests.test_permanent_error_is_not_retried) ... ok
+test_timeout_is_terminal_result (test_week1_integration.ExecutorTests.test_timeout_is_terminal_result) ... ok
+test_transient_failure_retries_once (test_week1_integration.ExecutorTests.test_transient_failure_retries_once) ... ok
+test_execute_integrates_retry_and_state_machine (test_week1_integration.ServiceAsyncTests.test_execute_integrates_retry_and_state_machine) ... ok
+test_permanent_failure_is_saved_as_d02_event (test_week1_integration.ServiceAsyncTests.test_permanent_failure_is_saved_as_d02_event) ... ok
+test_cancel_saves_d02_event_through_repository (test_week1_integration.ServiceTests.test_cancel_saves_d02_event_through_repository) ... ok
+test_create_uses_d02_parser_and_has_no_transition_event (test_week1_integration.ServiceTests.test_create_uses_d02_parser_and_has_no_transition_event) ... ok
+test_SAMPLE (test_work_order.ExampleTest.test_SAMPLE) ... ok
+test_missing_field_and_bool_priority_are_rejected (test_work_order.ExampleTest.test_missing_field_and_bool_priority_are_rejected) ... ok
+
+======================================================================
+FAIL: test_domain_rejects_blank_workstation (test_week1_integration.DomainRepositoryTests.test_domain_rejects_blank_workstation)
+----------------------------------------------------------------------
+ValueError: workstation_id cannot be blank
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/yhs/study/industrial-robot-operations-agent/tests/test_week1_integration.py", line 47, in test_domain_rejects_blank_workstation
+    with self.assertRaisesRegex(ValueError, "must not be blank"):
+AssertionError: "must not be blank" does not match "workstation_id cannot be blank"
+
+======================================================================
+FAIL: test_repository_duplicate_and_missing_are_stable_errors (test_week1_integration.DomainRepositoryTests.test_repository_duplicate_and_missing_are_stable_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/yhs/study/industrial-robot-operations-agent/tests/test_week1_integration.py", line 80, in test_repository_duplicate_and_missing_are_stable_errors
+    self.assertIsInstance(caught.exception.__cause__, KeyError)
+AssertionError: None is not an instance of <class 'KeyError'>
+
+----------------------------------------------------------------------
+Ran 69 tests in 0.041s
+
+FAILED (failures=2)
