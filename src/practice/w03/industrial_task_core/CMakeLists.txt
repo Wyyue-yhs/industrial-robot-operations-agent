@@ -9,6 +9,8 @@ add_library(
   industrial_task_core
   src/execution_session.cpp
   src/task.cpp
+  src/task_queue.cpp
+  src/task_state_machine.cpp
 )
 target_include_directories(industrial_task_core PUBLIC include)
 target_compile_features(industrial_task_core PUBLIC cxx_std_17)
@@ -69,3 +71,31 @@ add_test(
   COMMAND session_tests construction_failure
 )
 add_test(NAME core.session_cancel COMMAND session_tests cancel)
+
+add_executable(queue_check app/queue_check.cpp)
+target_link_libraries(queue_check PRIVATE industrial_task_core)
+target_compile_options(queue_check PRIVATE ${INDUSTRIAL_WARNINGS})
+
+add_executable(d04_queue_tests tests/d04_queue_tests.cpp)
+target_link_libraries(d04_queue_tests PRIVATE industrial_task_core)
+target_compile_options(d04_queue_tests PRIVATE ${INDUSTRIAL_WARNINGS})
+
+add_executable(d04_state_tests tests/d04_state_tests.cpp)
+target_link_libraries(d04_state_tests PRIVATE industrial_task_core)
+target_compile_options(d04_state_tests PRIVATE ${INDUSTRIAL_WARNINGS})
+
+add_test(NAME core.queue_check COMMAND queue_check)
+add_test(NAME core.queue_priority COMMAND d04_queue_tests priority)
+add_test(NAME core.queue_fifo COMMAND d04_queue_tests fifo)
+add_test(NAME core.queue_empty COMMAND d04_queue_tests empty)
+add_test(NAME core.queue_duplicate COMMAND d04_queue_tests duplicate)
+add_test(NAME core.queue_requeue COMMAND d04_queue_tests requeue)
+add_test(NAME core.queue_size_invariant COMMAND d04_queue_tests size_invariant)
+add_test(NAME core.queue_failure_rollback COMMAND d04_queue_tests failure_rollback)
+
+add_test(NAME core.state_legal_success COMMAND d04_state_tests legal_success)
+add_test(NAME core.state_pending_cancel COMMAND d04_state_tests pending_cancel)
+add_test(NAME core.state_illegal_jump COMMAND d04_state_tests illegal_jump)
+add_test(NAME core.state_same_rejected COMMAND d04_state_tests same_rejected)
+add_test(NAME core.state_no_mutation COMMAND d04_state_tests no_mutation)
+add_test(NAME core.state_terminals_closed COMMAND d04_state_tests terminals_closed)
