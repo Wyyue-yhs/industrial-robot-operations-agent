@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.22)
 project(industrial_task_core LANGUAGES CXX)
 
 include(CTest)
+find_package(Threads REQUIRED)
 
 set(INDUSTRIAL_WARNINGS -Wall -Wextra -Wpedantic -Werror)
 
@@ -99,3 +100,26 @@ add_test(NAME core.state_illegal_jump COMMAND d04_state_tests illegal_jump)
 add_test(NAME core.state_same_rejected COMMAND d04_state_tests same_rejected)
 add_test(NAME core.state_no_mutation COMMAND d04_state_tests no_mutation)
 add_test(NAME core.state_terminals_closed COMMAND d04_state_tests terminals_closed)
+
+# W03-D05 AI-assisted skeleton: learner implements the test bodies.
+add_executable(d05_concurrency_tests tests/d05_concurrency_tests.cpp)
+target_link_libraries(
+  d05_concurrency_tests
+  PRIVATE industrial_task_core Threads::Threads
+)
+target_compile_options(d05_concurrency_tests PRIVATE ${INDUSTRIAL_WARNINGS})
+
+add_test(
+  NAME core.queue_concurrent_producers
+  COMMAND d05_concurrency_tests producers
+)
+add_test(
+  NAME core.queue_concurrent_consumers
+  COMMAND d05_concurrency_tests consumers
+)
+
+# This target is intentionally excluded from the normal build. The learner
+# must complete and build fault/fixed Sanitizer variants explicitly.
+add_executable(d05_asan_lab EXCLUDE_FROM_ALL experiments/asan_lab.cpp)
+target_compile_features(d05_asan_lab PRIVATE cxx_std_17)
+target_compile_options(d05_asan_lab PRIVATE -Wall -Wextra -Wpedantic)

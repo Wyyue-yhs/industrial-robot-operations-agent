@@ -20,6 +20,13 @@ bool LowerRank::operator()(const QueuedTask& left,
 }
 
 void TaskQueue::enqueue(Task task) {
+
+  const std::lock_guard<std::mutex> lock{mutex_};
+
+  if (task.id().empty()) {
+    throw std::invalid_argument("task id must not be empty");
+  }
+
   const auto [id_it, inserted] = queued_ids_.insert(task.id());
   if (!inserted) {
     throw std::invalid_argument("duplicate queued task id");
@@ -38,6 +45,8 @@ void TaskQueue::enqueue(Task task) {
 }
 
 std::optional<Task> TaskQueue::pop_next() {
+
+  const std::lock_guard<std::mutex> lock{mutex_};
   if (queue_.empty()) {
     return std::nullopt;
   }
